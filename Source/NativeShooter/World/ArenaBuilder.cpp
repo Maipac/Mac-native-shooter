@@ -6,10 +6,10 @@
 #include "Components/BoxComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SkyAtmosphereComponent.h" // also declares ASkyAtmosphere
 #include "Components/SkyLightComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
-#include "Engine/SkyAtmosphere.h"
 #include "Engine/SkyLight.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -45,9 +45,10 @@ AArenaBuilder* AArenaBuilder::EnsureArena(UWorld* World)
 		return nullptr;
 	}
 
-	for (TActorIterator<AArenaBuilder> It(World); It; ++It)
+	TActorIterator<AArenaBuilder> Existing(World);
+	if (Existing)
 	{
-		return *It;
+		return *Existing;
 	}
 
 	FActorSpawnParameters Params;
@@ -304,7 +305,7 @@ void AArenaBuilder::BuildLighting()
 			{
 				Comp->SetMobility(EComponentMobility::Movable);
 				Comp->SetIntensity(8.f);
-				Comp->bUsedAsAtmosphereSunLight = true;
+				Comp->bAtmosphereSunLight = true; // renamed from bUsedAsAtmosphereSunLight
 			}
 			Sun->FinishSpawning(SunTransform);
 		}
