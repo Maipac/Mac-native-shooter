@@ -7,7 +7,11 @@ if [[ $# -lt 1 ]]; then
   exit 1
 fi
 
-UE_ROOT="${UE_ROOT:-/Users/Shared/Epic Games/UE_5.8}"
+if [[ -z "${UE_ROOT:-}" ]]; then
+  # Neueste installierte Engine-Version automatisch nehmen (z.B. UE_5.9)
+  UE_ROOT="$(ls -d "/Users/Shared/Epic Games"/UE_5.* 2>/dev/null | sort -V | tail -n 1 || true)"
+  UE_ROOT="${UE_ROOT:-/Users/Shared/Epic Games/UE_5.9}"
+fi
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 EDITOR="$UE_ROOT/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor"
 HOST="$1"

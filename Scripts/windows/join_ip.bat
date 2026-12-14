@@ -4,6 +4,6 @@ if "%~1"=="" (
   echo Benutzung: join_ip.bat ^<IP-Adresse^>
   exit /b 1
 )
-if "%UE_ROOT%"=="" set "UE_ROOT=C:\Program Files\Epic Games\UE_5.8"
+if "%UE_ROOT%"=="" set "UE_ROOT=C:\Program Files\Epic Games\UE_5.9"
 set "PROJECT_DIR=%~dp0..\.."
 "%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJECT_DIR%\NativeShooter.uproject" %1 -game -windowed -ResX=1280 -ResY=720 -log

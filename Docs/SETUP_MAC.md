@@ -1,13 +1,14 @@
 # Einrichtung auf dem Mac
 
-Diese Anleitung ist für Apple-Silicon-Macs (z. B. dein M5). Das Projekt wurde mit **Unreal Engine 5.8** aufgesetzt.
+Diese Anleitung ist für Apple-Silicon-Macs (z. B. dein M5). Das Projekt ist für **Unreal Engine 5.9** eingestellt (erschienen am 10. Dezember 2026). Die ersten Tests zeigen, ob alles passt: Der Code wurde gegen die Engine-APIs der 5.x-Reihe geschrieben, aber noch nie mit 5.9 übersetzt.
 
 ## 1. Voraussetzungen installieren
 
 1. **Xcode** aus dem Mac App Store (oder von developer.apple.com). Laut Epic-Doku ist Xcode **26.0 bis 26.1.1** empfohlen, **Xcode 26.4 ist nicht kompatibel**. Prüfe deine Version mit `xcodebuild -version`. Danach einmal Xcode öffnen, die Lizenz bestätigen und zusätzliche Komponenten installieren lassen.
 2. **Epic Games Launcher** installieren, bei Epic anmelden (ein kostenloses Konto genügt).
-3. Im Launcher unter *Unreal Engine → Library* **Engine Version 5.8** installieren (mit der Option für macOS). Das sind viele Gigabyte, das dauert.
-   - Standardordner: `/Users/Shared/Epic Games/UE_5.8`
+3. Im Launcher unter *Unreal Engine → Library* **Engine Version 5.9** installieren (mit der Option für macOS). Das sind viele Gigabyte, das dauert.
+   - Epic Games Launcher vorher auf die neueste Version aktualisieren. Laut Epic-Release-Post haben Installationen von 5.8/5.9 mit einem Launcher älter als 0.132.0 nur die „Core Components“. Dann in der Engine-Verwaltung unter *Manage modules and plugins* zusätzlich **Engine Source** und **Templates & Feature Packs** aktivieren.
+   - Standardordner: `/Users/Shared/Epic Games/UE_5.9`
 
 Quelle für die Mac-Anforderungen: [macOS Development Requirements for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine).
 
@@ -23,7 +24,7 @@ Dann `NativeShooter.uproject` doppelklicken. Fragt Unreal, ob es die fehlenden M
 
 Falls der Build mit Fehlern abbricht: **das ist beim ersten Mal gut möglich**, denn der Code wurde ohne Unreal geschrieben und noch nie übersetzt. Kopiere die Fehlermeldungen (rote Zeilen mit `error:`) in den Chat, dann behebt Claude sie.
 
-Passt die installierte Engine-Version nicht zu `5.8`, fragt Unreal, ob es das Projekt umwandeln soll. Sag Claude Bescheid, dann wird die Version im Projekt angepasst.
+Passt die installierte Engine-Version nicht zu `5.9`, fragt Unreal, ob es das Projekt umwandeln soll. Sag Claude Bescheid, dann wird die Version im Projekt angepasst.
 
 ## 3. Spielen
 
@@ -35,7 +36,7 @@ Passt die installierte Engine-Version nicht zu `5.8`, fragt Unreal, ob es das Pr
 Scripts/mac/play.sh          # startet ein Spielfenster mit dem Hauptmenü
 ```
 
-Skript zweimal ausführen, dann hat man zwei Spieler auf einem Mac. Liegt die Engine woanders, vorher `UE_ROOT="/Pfad/zu/UE_5.8"` setzen.
+Skript zweimal ausführen, dann hat man zwei Spieler auf einem Mac. Das Skript nimmt automatisch die neueste Engine unter `/Users/Shared/Epic Games`. Liegt die Engine woanders, vorher `UE_ROOT="/Pfad/zu/UE_5.9"` setzen.
 
 ## 4. LAN-Spiel testen
 
