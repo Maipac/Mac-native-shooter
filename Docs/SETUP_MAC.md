@@ -4,13 +4,19 @@ Diese Anleitung ist für Apple-Silicon-Macs (z. B. dein M5). Das Projekt ist fü
 
 ## 1. Voraussetzungen installieren
 
-1. **Xcode** aus dem Mac App Store (oder von developer.apple.com). Laut Epic-Doku ist Xcode **26.0 bis 26.1.1** empfohlen, **Xcode 26.4 ist nicht kompatibel**. Prüfe deine Version mit `xcodebuild -version`. Danach einmal Xcode öffnen, die Lizenz bestätigen und zusätzliche Komponenten installieren lassen.
+1. **Xcode**. Welche Version du brauchst, hängt von deinem macOS ab (Stand 14.12.2026):
+   - **macOS 27 („Golden Gate“):** **Xcode 27 oder neuer** aus dem Mac App Store (kostenlos, rund 3 GB). Ältere Xcode-Versionen starten dort nicht, Apple listet Xcode 26.x nur für macOS 26. Dein Mac zeigt dann die Meldung „Xcode ist nicht kompatibel mit macOS Golden Gate“.
+   - **macOS 15 („Sequoia“) oder macOS 26 („Tahoe“):** Laut Epic-Doku ist Xcode **26.0 bis 26.1.1** empfohlen (am besten 26.1.1) und **Xcode 26.4 nicht kompatibel**.
+   - Prüfe deine Version mit `xcodebuild -version`. Danach Xcode einmal öffnen, die Lizenz bestätigen und zusätzliche Komponenten installieren lassen.
+   - Falls später ein Fehler zu Shadern oder dem „metal“-Werkzeug kommt: `xcodebuild -downloadComponent MetalToolchain` im Terminal ausführen (oder in Xcode unter *Settings → Components* das Metal Toolchain installieren).
+   - Mit mehreren Xcode-Versionen auf dem Mac wählt `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` die aktive aus.
+   - Xcode 27 mit Unreal 5.9 ist noch **ungetestet**. Zu 5.8 meldeten Nutzer, dass der Editor mit Xcode 27 baut, nur das Verpacken als `.app` hatte einen Fehler (bei Epic als behoben markiert, in 5.8.4). Für unsere Tests aus dem Editor spielt das keine Rolle.
 2. **Epic Games Launcher** installieren, bei Epic anmelden (ein kostenloses Konto genügt).
 3. Im Launcher unter *Unreal Engine → Library* **Engine Version 5.9** installieren (mit der Option für macOS). Das sind viele Gigabyte, das dauert.
    - Epic Games Launcher vorher auf die neueste Version aktualisieren. Laut Epic-Release-Post haben Installationen von 5.8/5.9 mit einem Launcher älter als 0.132.0 nur die „Core Components“. Dann in der Engine-Verwaltung unter *Manage modules and plugins* zusätzlich **Engine Source** und **Templates & Feature Packs** aktivieren.
    - Standardordner: `/Users/Shared/Epic Games/UE_5.9`
 
-Quelle für die Mac-Anforderungen: [macOS Development Requirements for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine).
+Quellen: [macOS Development Requirements for Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine), [Apple: Xcode-Versionen](https://developer.apple.com/support/xcode/) und der Epic-Forenthread [UE5.8 Unable to Build Game on macOS 27](https://forums.unrealengine.com/t/ue5-8-unable-to-build-game-on-macos-27/2746676).
 
 ## 2. Projekt holen und öffnen
 
