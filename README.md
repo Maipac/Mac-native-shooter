@@ -23,7 +23,7 @@ Echte Grafiken, Sounds, Charaktermodelle und Animationen, der Shop mit Aufsätze
 
 ## Schnellstart
 
-1. Unreal Engine 5.8 über den Epic Games Launcher installieren und Xcode einrichten – Details in [Docs/SETUP_MAC.md](Docs/SETUP_MAC.md)
+1. Unreal Engine 5.9 über den Epic Games Launcher installieren und Xcode einrichten – Details in [Docs/SETUP_MAC.md](Docs/SETUP_MAC.md)
 2. `NativeShooter.uproject` doppelklicken, mit „Yes“ bauen lassen
 3. Im Editor auf **Play** klicken – oder ohne Editor-Oberfläche: `Scripts/mac/play.sh`
 
